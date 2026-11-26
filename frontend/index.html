@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="KisanSetu — Smart farming app with live mandi prices, crop health, weather advisories, AI assistant and profit planning for Indian farmers." />
+  <meta name="theme-color" content="#1a6b3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KisanSetu — Smart Farming | किसानसेतु</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="stylesheet" href="../frontend/css/main.css" />
+  <link rel="stylesheet" href="../frontend/css/upgrades.css" />
+  <link rel="stylesheet" href="../frontend/css/farmer.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     HEADER
+     ════════════════════════════════════════════════════════════ -->
+<header class="app-header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="KisanSetu Home">
+      <span class="logo-icon" aria-hidden="true">🌾</span>
+      <div>
+        <div class="logo-text">KisanSetu</div>
+        <div class="logo-sub">किसानसेतु · Smart Farming</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <div class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="detail-only">Live Rates</span>
+      </div>
+      <!-- Simple/Detailed Mode Toggle -->
+      <button id="btn-mode" class="mode-toggle-wrap" aria-label="Toggle simple or detailed mode" title="Switch between Village Mode and Analytics Mode">
+        <span class="mode-dot" id="mode-dot">🏠</span>
+        <span class="mode-label" id="mode-label">गाँव मोड</span>
+      </button>
+      <button id="btn-lang" class="btn-lang" aria-label="Switch language">हिंदी</button>
+      <span id="offline-badge" class="offline-badge">Offline</span>
+    </div>
+  </div>
+  <!-- Location strip -->
+  <div class="loc-header-strip">
+    <span id="loc-banner">📍 Select Location</span>
+  </div>
+</header>
+
+<!-- ── Price Ticker (detail mode only) ──────────────────────── -->
+<div class="ticker-strip detail-only" aria-label="Live mandi prices ticker" role="marquee">
+  <div id="ticker-track" class="ticker-track"></div>
+</div>
+
+<!-- ── Navigation Tabs ──────────────────────────────────────── -->
+<nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+  <button id="tab-mandi"   class="nav-tab active" data-tab="mandi"   role="tab">
+    <span class="tab-icon">📊</span>
+    <span data-i18n="tabMandi">Prices</span>
+  </button>
+  <button id="tab-calc"    class="nav-tab" data-tab="calc"    role="tab">
+    <span class="tab-icon">🧮</span>
+    <span data-i18n="tabCalc">Profit</span>
+  </button>
+  <button id="tab-disease" class="nav-tab" data-tab="disease" role="tab">
+    <span class="tab-icon">🩺</span>
+    <span data-i18n="tabDisease">Doctor</span>
+  </button>
+  <button id="tab-weather" class="nav-tab" data-tab="weather" role="tab">
+    <span class="tab-icon">🌤️</span>
+    <span data-i18n="tabWeather">Weather</span>
+  </button>
+  <button id="tab-schemes" class="nav-tab" data-tab="schemes" role="tab">
+    <span class="tab-icon">🏛️</span>
+    <span>Schemes</span>
+  </button>
+  <button id="tab-farmer" class="nav-tab" data-tab="farmer" role="tab">
+    <span class="tab-icon">👨‍🌾</span>
+    <span>Mera Khet</span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════
+     MAIN
+     ════════════════════════════════════════════════════════════ -->
+<main class="main-wrap" id="main-content" role="main">
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 1: MANDI PRICES
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-mandi" class="section-pane" role="tabpanel">
+
+    <!-- Location Panel -->
+    <div id="location-panel" class="location-panel">
+      <div class="loc-panel-title">📍 <span data-i18n="locTitle">Your Location — Personalise Rates</span></div>
+
+      <div class="loc-detect-row">
+        <button id="btn-detect-loc" aria-label="Detect my location using GPS">
+          📍 <span id="btn-detect-text">Detect My Location</span>
+        </button>
+        <span class="loc-sep">OR</span>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <input id="loc-pincode" type="tel" inputmode="numeric" maxlength="6" placeholder="Pincode" aria-label="Enter pincode" />
+          <button id="btn-pincode-search">🔍 Search</button>
+        </div>
+      </div>
+
+      <div class="loc-drops">
+        <div>
+          <label class="label-base" for="loc-state">State / राज्य</label>
+          <select id="loc-state" class="input-base select-base" aria-label="Select state"></select>
+        </div>
+        <div>
+          <label class="label-base" for="loc-district">District / जिला</label>
+          <select id="loc-district" class="input-base select-base" disabled aria-label="Select district">
+            <option value="">— Select State first —</option>
+          </select>
+        </div>
+        <div>
+          <label class="label-base" for="loc-block">Block / Tehsil</label>
+          <select id="loc-block" class="input-base select-base" disabled aria-label="Select block">
+            <option value="">— Select District first —</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="loc-status"></div>
+
+      <div id="loc-crops-wrap" class="hidden">
+        <div style="font-size:.7rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">📌 Recommended Crops for Your Area</div>
+        <div id="loc-crops-strip" class="loc-crops-strip"></div>
+        <div style="font-size:.7rem;font-weight:700;color:var(--text-muted);margin-top:8px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">🏪 Nearby Mandis</div>
+        <div id="loc-mandi-strip" class="loc-mandi-strip"></div>
+      </div>
+    </div>
+
+    <div class="pane-header">
+      <div>
+        <h1 class="pane-title" data-i18n="tabMandi">Mandi Prices</h1>
+        <p class="pane-subtitle">Live wholesale rates · ₹/quintal · 26 Nov 2026</p>
+      </div>
+    </div>
+
+    <!-- Filters (detail mode) -->
+    <div class="mandi-controls card detail-only">
+      <div class="search-wrap-mandi">
+        <span class="search-icon-mandi">🔍</span>
+        <input id="mandi-search" type="search" class="input-base" placeholder="Search crop or district…" autocomplete="off" aria-label="Search" data-i18n-ph="searchPlaceholder" />
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label class="label-base" for="filter-state" data-i18n="filterState">State</label>
+          <select id="filter-state" class="input-base select-base"><option value="all">All States</option></select>
+        </div>
+        <div class="filter-group">
+          <label class="label-base" for="filter-crop" data-i18n="filterCrop">Crop</label>
+          <select id="filter-crop" class="input-base select-base"><option value="all">All Crops</option></select>
+        </div>
+        <div class="filter-group">
+          <label class="label-base" for="filter-district" data-i18n="filterDistrict">District</label>
+          <select id="filter-district" class="input-base select-base"><option value="all">All Districts</option></select>
+        </div>
+      </div>
+      <div class="results-bar">
+        <span class="results-count" id="mandi-count" aria-live="polite"></span>
+        <span style="font-size:.72rem;color:var(--text-muted)">★ = Saved · 🧮 = Profit</span>
+      </div>
+    </div>
+
+    <!-- Simple mode search -->
+    <div class="simple-only" style="margin-bottom:12px">
+      <div class="search-wrap-mandi">
+        <span class="search-icon-mandi">🔍</span>
+        <input id="mandi-search-simple" type="search" class="input-base" placeholder="फसल खोजें… (Search crop)" autocomplete="off" aria-label="Search crop" />
+      </div>
+    </div>
+
+    <div id="mandi-grid" class="mandi-grid" aria-live="polite"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 2: PROFIT CALCULATOR
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-calc" class="section-pane hidden" role="tabpanel">
+    <div class="pane-header">
+      <div>
+        <h2 class="pane-title" data-i18n="calcTitle">Profit Calculator</h2>
+        <p class="pane-subtitle">Best mandi · net return after transport</p>
+      </div>
+    </div>
+    <div class="calc-panel">
+      <div class="calc-panel-title" data-i18n="calcTitle">Net Profit &amp; Transport Calculator</div>
+      <div class="calc-panel-sub">Enter your details — we'll rank mandis by highest net return</div>
+      <div class="calc-fields">
+        <div class="calc-field">
+          <label for="calc-crop" data-i18n="calcCrop">Select Crop</label>
+          <select id="calc-crop"><option value="">— Choose —</option></select>
+        </div>
+        <div class="calc-field">
+          <label for="calc-qty" data-i18n="calcQuantity">Quantity (quintals)</label>
+          <input id="calc-qty" type="number" value="50" min="1" max="10000" step="1" placeholder="50" />
+        </div>
+        <div class="calc-field">
+          <label for="calc-transport" data-i18n="calcTransport">Transport ₹/quintal</label>
+          <input id="calc-transport" type="number" value="120" min="0" max="2000" step="10" placeholder="120" />
+        </div>
+        <div class="calc-field detail-only">
+          <label for="calc-prodcost">Production Cost ₹/q</label>
+          <input id="calc-prodcost" type="number" value="0" min="0" step="10" placeholder="Optional" />
+        </div>
+      </div>
+      <div id="calc-results-area" class="calc-results" aria-live="polite">
+        <div class="calc-hint-txt">Fill above to see best mandi ranking</div>
+      </div>
+    </div>
+    <div class="card card-padded detail-only" style="font-size:.82rem;color:var(--text-muted);line-height:1.7">
+      <strong style="color:var(--g800)">💡 Formula:</strong>
+      Net = (Modal Price × Qty) − (Transport × Qty) − (Production × Qty)
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 3: CROP DISEASE WIZARD
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-disease" class="section-pane hidden" role="tabpanel">
+    <div class="pane-header">
+      <div>
+        <h2 class="pane-title" data-i18n="diseaseTitle">Crop Doctor</h2>
+        <p class="pane-subtitle">Guided diagnosis · organic &amp; chemical treatment</p>
+      </div>
+    </div>
+    <div class="disease-wizard card card-padded">
+      <div class="wizard-steps" role="list">
+        <div id="wizard-step-1" class="wizard-step active" role="listitem">
+          <span class="step-num">1</span><span data-i18n="diseaseStep1">Select Crop</span>
+        </div>
+        <div id="wizard-step-2" class="wizard-step" role="listitem">
+          <span class="step-num">2</span><span data-i18n="diseaseStep2">Affected Part</span>
+        </div>
+        <div id="wizard-step-3" class="wizard-step" role="listitem">
+          <span class="step-num">3</span><span data-i18n="diseaseStep3">Symptoms</span>
+        </div>
+      </div>
+      <div id="disease-crop-picker" class="crop-picker" role="group"></div>
+      <div id="disease-part-picker" class="part-picker" role="group" style="display:none"></div>
+      <div id="disease-symptom-grid" class="symptom-grid" role="group" style="display:none"></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button id="btn-diagnose" class="btn btn-primary" style="display:none">🩺 <span data-i18n="diagnose">Diagnose Now</span></button>
+        <button id="btn-disease-reset" class="btn btn-secondary btn-sm">↺ Reset</button>
+      </div>
+    </div>
+    <div id="disease-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 4: WEATHER & SOWING CALENDAR
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-weather" class="section-pane hidden" role="tabpanel">
+    <div class="pane-header">
+      <div>
+        <h2 class="pane-title" data-i18n="weatherTitle">Weather &amp; Sowing</h2>
+        <p class="pane-subtitle">Spray suitability · seasonal crop planner</p>
+      </div>
+    </div>
+    <div class="weather-district-sel">
+      <label class="label-base" for="weather-district" data-i18n="selectDistrict">Select District</label>
+      <select id="weather-district" class="input-base select-base" style="max-width:280px"></select>
+    </div>
+    <div class="weather-card-main card">
+      <div id="weather-card-content" aria-live="polite"></div>
+    </div>
+    <div class="card card-padded" style="margin-top:14px">
+      <div class="pane-header" style="margin-bottom:0">
+        <h3 class="pane-title" style="font-size:1rem" data-i18n="sowingCal">Sowing Calendar</h3>
+        <span id="sowing-legend" style="display:flex;gap:6px;align-items:center;margin-left:auto;font-size:.72rem"></span>
+      </div>
+      <div class="sowing-tabs" role="tablist">
+        <button class="sowing-tab" data-season="Kharif"><span data-i18n="kharif">Kharif</span></button>
+        <button class="sowing-tab active" data-season="Rabi"><span data-i18n="rabi">Rabi</span></button>
+        <button class="sowing-tab" data-season="Zaid"><span data-i18n="zaid">Zaid</span></button>
+      </div>
+      <div id="sowing-grid" class="sowing-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 5: GOVERNMENT SCHEMES
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-schemes" class="section-pane hidden" role="tabpanel">
+    <div class="pane-header">
+      <div>
+        <h2 class="pane-title">Government Schemes · सरकारी योजनाएं</h2>
+        <p class="pane-subtitle">PM-KISAN · PMFBY · KCC · e-NAM · and more</p>
+      </div>
+    </div>
+    <div class="schemes-grid" id="schemes-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PANE 6: MERA KHET — FARMER PERSONAL MODULES
+       ══════════════════════════════════════════════════════════ -->
+  <section id="pane-farmer" class="section-pane hidden" role="tabpanel">
+
+    <!-- Sub-navigation -->
+    <div class="farmer-subnav" id="farmer-subnav" role="group" aria-label="Farmer modules">
+      <button class="farmer-subnav-btn active" data-fsub="fasal"><span class="fsn-icon">🌾</span>Fasal</button>
+      <button class="farmer-subnav-btn" data-fsub="kharch"><span class="fsn-icon">💰</span>Kharch</button>
+      <button class="farmer-subnav-btn" data-fsub="alerts"><span class="fsn-icon">🔔</span>Alert</button>
+      <button class="farmer-subnav-btn" data-fsub="profile"><span class="fsn-icon">👤</span>Profile</button>
+      <button class="farmer-subnav-btn" data-fsub="notes"><span class="fsn-icon">📸</span>Notes</button>
+      <button class="farmer-subnav-btn" data-fsub="loans"><span class="fsn-icon">🏦</span>Loans</button>
+      <button class="farmer-subnav-btn" data-fsub="vyapari"><span class="fsn-icon">📞</span>Vyapari</button>
+      <button class="farmer-subnav-btn" data-fsub="forum"><span class="fsn-icon">🤝</span>Forum</button>
+    </div>
+
+    <!-- Sub panes -->
+    <div id="pane-fasal"   class="fm-subpane"></div>
+    <div id="pane-kharch"  class="fm-subpane hidden"></div>
+    <div id="pane-alerts"  class="fm-subpane hidden"></div>
+    <div id="pane-profile" class="fm-subpane hidden"></div>
+    <div id="pane-notes"   class="fm-subpane hidden"></div>
+    <div id="pane-loans"   class="fm-subpane hidden"></div>
+    <div id="pane-vyapari" class="fm-subpane hidden"></div>
+    <div id="pane-forum"   class="fm-subpane hidden"></div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════════════════════════════
+     AI BOT — Floating Button
+     ════════════════════════════════════════════════════════════ -->
+<button id="bot-fab" aria-label="Open Kisan Sahayak AI Assistant" aria-expanded="false">
+  🤖
+  <span class="bot-fab-badge">AI</span>
+</button>
+
+<!-- ════════════════════════════════════════════════════════════
+     AI BOT — Panel
+     ════════════════════════════════════════════════════════════ -->
+<div id="bot-panel" class="hidden" role="dialog" aria-labelledby="bot-header-title" aria-modal="true">
+  <div class="bot-header">
+    <span class="bot-header-icon">🌾</span>
+    <span id="bot-header-title">Kisan Sahayak</span>
+    <div class="bot-header-actions">
+      <button id="bot-clear-btn" title="Clear chat" aria-label="Clear chat history">🗑</button>
+      <button id="bot-close-btn" title="Close" aria-label="Close assistant">✕</button>
+    </div>
+  </div>
+  <!-- Quick suggestions -->
+  <div class="bot-suggestions" role="group" aria-label="Quick questions">
+    <button class="bot-suggestion" data-q="wheat price today" data-qhi="गेहूँ का भाव">wheat price</button>
+    <button class="bot-suggestion" data-q="PM-KISAN scheme" data-qhi="PM-KISAN क्या है">PM-KISAN</button>
+    <button class="bot-suggestion" data-q="tomato pest control" data-qhi="टमाटर में कीड़े">pests</button>
+    <button class="bot-suggestion" data-q="fertilizer for wheat" data-qhi="गेहूँ की खाद">fertilizer</button>
+    <button class="bot-suggestion" data-q="crop insurance PMFBY" data-qhi="फसल बीमा">insurance</button>
+    <button class="bot-suggestion" data-q="weather today" data-qhi="आज का मौसम">weather</button>
+    <button class="bot-suggestion" data-q="helpline number" data-qhi="हेल्पलाइन नंबर">helpline</button>
+    <button class="bot-suggestion" data-q="kisan credit card" data-qhi="किसान क्रेडिट कार्ड">KCC</button>
+  </div>
+  <!-- Messages -->
+  <div id="bot-messages" aria-live="polite" aria-label="Conversation"></div>
+  <!-- Input -->
+  <div class="bot-input-row">
+    <button id="bot-mic-btn" title="Voice input" aria-label="Start voice input">🎤</button>
+    <input id="bot-input" type="text" placeholder="Type or speak your question…" aria-label="Message input" autocomplete="off" />
+    <button id="bot-send-btn" aria-label="Send message">➤</button>
+  </div>
+</div>
+
+<!-- ── Toast ─────────────────────────────────────────────────── -->
+<div id="ks-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ── Simple Mode Helpline Bar ──────────────────────────────── -->
+<div class="simple-helpline-bar" role="complementary" aria-label="Farmer helpline">
+  📞 किसान हेल्पलाइन: <a href="tel:18001801551">1800-180-1551</a> (Free) &nbsp;|&nbsp;
+  PM-KISAN: <a href="tel:155261">155261</a>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="app-footer" role="contentinfo">
+  <strong>KisanSetu · किसानसेतु</strong><br />
+  Mock/demo data · Not for actual trading · Offline-ready · LocalStorage cache
+</footer>
+
+<!-- Scripts — order matters -->
+<script src="../frontend/data/crops.js"></script>
+<script src="../frontend/data/indiaLocations.js"></script>
+<script src="../database/database.js"></script>
+<script src="../frontend/js/utils.js"></script>
+<script src="../frontend/js/location.js"></script>
+<script src="../frontend/js/bot.js"></script>
+<script src="../frontend/js/farmer.js"></script>
+<script src="../frontend/js/app.js"></script>
+</body>
+</html>

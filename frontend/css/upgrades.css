@@ -1,0 +1,585 @@
+/* ══════════════════════════════════════════════════════════════
+   KisanSetu — Upgrade Styles
+   Location Engine · AI Bot · Simple/Detail Mode
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   MODE TOGGLE
+   ══════════════════════════════════════════════════════════════ */
+.mode-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  border: 1.5px solid rgba(255,255,255,.25);
+  border-radius: 24px;
+  padding: 3px 6px 3px 3px;
+  cursor: pointer;
+  transition: background .15s;
+  user-select: none;
+  flex-shrink: 0;
+}
+.mode-toggle-wrap:hover { background: rgba(255,255,255,.2); }
+.mode-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.mode-label {
+  font-size: .68rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
+  letter-spacing: .3px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOCATION BANNER (header strip)
+   ══════════════════════════════════════════════════════════════ */
+.loc-header-strip {
+  background: rgba(255,255,255,.1);
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding: 5px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#loc-banner {
+  font-size: .75rem;
+  color: rgba(255,255,255,.85);
+  font-weight: 600;
+}
+#loc-banner strong { color: #a5ffca; }
+
+/* ══════════════════════════════════════════════════════════════
+   LOCATION PANEL (inside main)
+   ══════════════════════════════════════════════════════════════ */
+.location-panel {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-l);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.loc-panel-title {
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--g800);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.loc-detect-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+#btn-detect-loc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--g800);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-s);
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+  min-height: 44px;
+}
+#btn-detect-loc:hover:not(:disabled) { background: var(--g700); }
+#btn-detect-loc:disabled { opacity: .6; cursor: default; }
+
+.loc-sep {
+  font-size: .72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+/* Pincode search row */
+.loc-pin-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+#loc-pincode {
+  width: 110px;
+  padding: 9px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--r-s);
+  font-size: .88rem;
+  outline: none;
+  transition: border-color .15s;
+  min-height: 44px;
+}
+#loc-pincode:focus { border-color: var(--g600); }
+#btn-pincode-search {
+  padding: 9px 14px;
+  background: var(--g100);
+  border: 1.5px solid var(--g600);
+  border-radius: var(--r-s);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--g800);
+  cursor: pointer;
+  min-height: 44px;
+  transition: all .15s;
+}
+#btn-pincode-search:hover { background: var(--g600); color: var(--white); }
+
+/* Cascading dropdowns */
+.loc-drops {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 580px) { .loc-drops { grid-template-columns: 1fr; } }
+#loc-district, #loc-block { transition: opacity .2s; }
+#loc-district:disabled, #loc-block:disabled { opacity: .4; pointer-events: none; }
+
+/* Status */
+.loc-status {
+  font-size: .78rem;
+  padding: 7px 10px;
+  border-radius: var(--r-s);
+  margin-top: 4px;
+  display: none;
+  font-weight: 600;
+}
+.loc-status.loc-status-success { background: #c8e6c9; color: #2e7d32; display: block; }
+.loc-status.loc-status-error   { background: var(--red-l); color: var(--red); display: block; }
+.loc-status.loc-status-warn    { background: var(--yellow-l); color: #7a4a00; display: block; }
+.loc-status.loc-status-info    { background: var(--blue-l); color: var(--blue); display: block; }
+
+/* Personalized crops strip */
+.loc-crops-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+.loc-crop-pill {
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--g100);
+  color: var(--g800);
+  border: 1px solid var(--border);
+}
+
+/* Nearby mandis strip */
+.loc-mandi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.loc-mandi-pill {
+  font-size: .68rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--blue-l);
+  color: var(--blue);
+  border: 1px solid #bcd4f0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SIMPLE MODE (गाँव मोड)
+   ══════════════════════════════════════════════════════════════ */
+body.simple-mode {
+  font-size: 18px;
+}
+body.simple-mode .pane-title   { font-size: 1.5rem; }
+body.simple-mode .pane-subtitle { font-size: 1rem; }
+body.simple-mode .label-base   { font-size: 1rem; }
+body.simple-mode .input-base   { font-size: 1.1rem; min-height: 54px; padding: 13px 16px; }
+body.simple-mode .btn          { font-size: 1rem; min-height: 54px; padding: 14px 22px; }
+body.simple-mode .nav-tab      { font-size: .88rem; padding: 11px 16px; }
+body.simple-mode .nav-tab .tab-icon { font-size: 1.4rem; }
+
+/* Simple mode — mandi cards enlarged */
+body.simple-mode .mc-modal    { font-size: 2rem; }
+body.simple-mode .mc-crop-name{ font-size: 1.3rem; }
+body.simple-mode .mc-district { font-size: 1rem; }
+body.simple-mode .mc-range    { font-size: .95rem; }
+
+/* Simple mode — hide complex elements */
+body.simple-mode .mc-sparkline-wrap { display: none; }
+body.simple-mode .ticker-strip      { display: none; }
+body.simple-mode .detail-only       { display: none !important; }
+
+/* Simple mode — big action buttons on mandi card */
+body.simple-mode .mc-save-btn,
+body.simple-mode .mc-calc-btn {
+  min-height: 48px;
+  font-size: .9rem;
+}
+
+/* Simple mode — Helpline call button */
+.simple-helpline-bar {
+  display: none;
+  background: var(--g800);
+  color: var(--white);
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  border-top: 2px solid var(--g700);
+}
+body.simple-mode .simple-helpline-bar { display: block; }
+.simple-helpline-bar a { color: #a5ffca; text-decoration: none; }
+
+/* Simple mode — bot suggestions larger */
+body.simple-mode .bot-suggestion {
+  font-size: .9rem;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+body.simple-mode .bot-fab {
+  width: 68px; height: 68px;
+  font-size: 2rem;
+}
+body.simple-mode #bot-send-btn,
+body.simple-mode #bot-mic-btn {
+  min-width: 48px; min-height: 48px;
+  font-size: 1.2rem;
+}
+
+/* Detail mode — only show in detailed */
+body:not(.simple-mode) .simple-only { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   AI BOT — FLOATING BUTTON & PANEL
+   ══════════════════════════════════════════════════════════════ */
+#bot-fab {
+  position: fixed;
+  bottom: 72px;
+  right: 18px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--g800), var(--g600));
+  color: var(--white);
+  font-size: 1.6rem;
+  border: none;
+  cursor: pointer;
+  z-index: 300;
+  box-shadow: 0 4px 20px rgba(26,107,60,.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s, box-shadow .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+#bot-fab:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(26,107,60,.6); }
+#bot-fab .bot-fab-badge {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 18px; height: 18px;
+  background: var(--red);
+  border-radius: 50%;
+  font-size: .58rem;
+  font-weight: 800;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--white);
+}
+
+/* Bot panel */
+#bot-panel {
+  position: fixed;
+  bottom: 140px;
+  right: 14px;
+  width: min(380px, calc(100vw - 28px));
+  height: min(520px, calc(100vh - 160px));
+  background: var(--white);
+  border-radius: var(--r-l);
+  box-shadow: var(--sh-l);
+  z-index: 299;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  animation: botSlideIn .2s ease;
+}
+@keyframes botSlideIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+/* Bot header */
+.bot-header {
+  background: linear-gradient(135deg, var(--g900), var(--g800));
+  color: var(--white);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bot-header-icon { font-size: 1.4rem; }
+#bot-header-title { font-size: .92rem; font-weight: 800; flex: 1; }
+.bot-header-actions { display: flex; gap: 4px; }
+#bot-clear-btn, #bot-close-btn {
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: var(--white);
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  cursor: pointer;
+  font-size: .8rem;
+  transition: background .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+#bot-clear-btn:hover, #bot-close-btn:hover { background: rgba(255,255,255,.25); }
+
+/* Suggestions chips */
+.bot-suggestions {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+  background: var(--g50);
+}
+.bot-suggestions::-webkit-scrollbar { display: none; }
+.bot-suggestion {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--g800);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.bot-suggestion:hover { background: var(--g100); border-color: var(--g600); }
+
+/* Messages area */
+#bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+#bot-messages::-webkit-scrollbar { width: 4px; }
+#bot-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.bot-msg { display: flex; }
+.bot-msg-user { justify-content: flex-end; }
+.bot-msg-bot  { justify-content: flex-start; }
+
+.bot-bubble {
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: .84rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bot-msg-user .bot-bubble {
+  background: var(--g800);
+  color: var(--white);
+  border-radius: 14px 14px 2px 14px;
+}
+.bot-msg-bot .bot-bubble {
+  background: var(--g50);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 14px 2px;
+}
+
+/* Speak button */
+.bot-speak-btn {
+  background: none;
+  border: none;
+  font-size: .9rem;
+  cursor: pointer;
+  opacity: .55;
+  padding: 4px 2px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  transition: opacity .15s;
+}
+.bot-speak-btn:hover { opacity: 1; }
+
+/* Typing indicator */
+.bot-typing .bot-bubble { padding: 10px 14px; }
+.bot-typing .dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: var(--g600);
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: dotBounce 1.2s infinite;
+}
+.bot-typing .dot:nth-child(2) { animation-delay: .2s; }
+.bot-typing .dot:nth-child(3) { animation-delay: .4s; }
+@keyframes dotBounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+
+/* Input row */
+.bot-input-row {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--white);
+  align-items: center;
+}
+#bot-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: .85rem;
+  outline: none;
+  min-height: 40px;
+  transition: border-color .15s;
+  resize: none;
+}
+#bot-input:focus { border-color: var(--g600); }
+#bot-send-btn, #bot-mic-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+#bot-send-btn {
+  background: var(--g800);
+  color: var(--white);
+}
+#bot-send-btn:hover { background: var(--g700); }
+#bot-mic-btn {
+  background: var(--g100);
+  color: var(--g800);
+  border: 1.5px solid var(--border);
+}
+#bot-mic-btn:hover { background: var(--g600); color: var(--white); }
+#bot-mic-btn.listening {
+  background: var(--red);
+  color: var(--white);
+  animation: micPulse 1s infinite;
+}
+@keyframes micPulse { 0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.4)} 70%{box-shadow:0 0 0 8px rgba(198,40,40,0)} }
+
+/* ══════════════════════════════════════════════════════════════
+   GOVERNMENT SCHEMES CARDS
+   ══════════════════════════════════════════════════════════════ */
+.schemes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (min-width: 580px) { .schemes-grid { grid-template-columns: repeat(2,1fr); } }
+@media (min-width: 900px) { .schemes-grid { grid-template-columns: repeat(3,1fr); } }
+
+.scheme-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: box-shadow .15s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.scheme-card:hover { box-shadow: var(--sh-m); }
+.scheme-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--g600);
+}
+.scheme-icon  { font-size: 1.8rem; }
+.scheme-name  { font-size: .95rem; font-weight: 800; color: var(--text); }
+.scheme-name-hi { font-size: .78rem; color: var(--text-muted); }
+.scheme-desc  { font-size: .78rem; color: var(--text-2); line-height: 1.55; }
+.scheme-badge { align-self: flex-start; }
+.scheme-ask-btn {
+  margin-top: auto;
+  padding: 7px 12px;
+  background: var(--g100);
+  border: 1.5px solid var(--g600);
+  border-radius: var(--r-s);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--g800);
+  cursor: pointer;
+  transition: all .15s;
+}
+.scheme-ask-btn:hover { background: var(--g600); color: var(--white); }
+
+/* ══════════════════════════════════════════════════════════════
+   SIMPLE MODE — Big card action buttons
+   ══════════════════════════════════════════════════════════════ */
+.simple-action-row {
+  display: none;
+  gap: 6px;
+  margin-top: 8px;
+}
+body.simple-mode .simple-action-row { display: flex; }
+.sa-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: var(--r-s);
+  font-size: .78rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 46px;
+  transition: all .15s;
+}
+.sa-btn-rate  { background: var(--g100); color: var(--g800); border: 1.5px solid var(--g600); }
+.sa-btn-ask   { background: var(--yellow-l); color: #7a4a00; border: 1.5px solid var(--yellow); }
+.sa-btn-speak { background: var(--blue-l); color: var(--blue); border: 1.5px solid #90b8f0; }
+.sa-btn:hover { opacity: .85; transform: scale(.98); }
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE ADJUSTMENTS
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 640px) {
+  #bot-panel { width: 400px; height: min(560px, calc(100vh - 160px)); }
+}
+@media (max-width: 400px) {
+  #bot-panel { bottom: 100px; right: 8px; width: calc(100vw - 16px); }
+  #bot-fab   { bottom: 56px; right: 12px; width: 52px; height: 52px; font-size: 1.4rem; }
+}

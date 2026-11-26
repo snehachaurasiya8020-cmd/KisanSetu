@@ -1,0 +1,15 @@
+{
+  "name": "KisanSetu — Smart Farming",
+  "short_name": "KisanSetu",
+  "description": "Market prices, crop health, weather advisories and profit planning for Indian farmers",
+  "start_url": "./frontend/index.html",
+  "display": "standalone",
+  "background_color": "#0d3b1e",
+  "theme_color": "#1a6b3c",
+  "orientation": "any",
+  "lang": "hi-IN",
+  "icons": [
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>", "sizes": "192x192", "type": "image/svg+xml" }
+  ],
+  "categories": ["agriculture", "finance", "utilities"]
+}

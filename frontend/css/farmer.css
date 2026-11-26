@@ -1,0 +1,387 @@
+/* ══════════════════════════════════════════════════════════════
+   KisanSetu — Farmer Personal Modules CSS
+   Fasal Register · Kharch-Kamai · Bhaav Alert · Profile
+   Notes · Loans · Vyapari · Forum
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Module base ────────────────────────────────────────────── */
+.fm-header { margin-bottom: 16px; }
+.fm-title  { font-size: 1.15rem; font-weight: 800; color: var(--g800); margin-bottom: 3px; }
+.fm-sub    { font-size: .8rem; color: var(--text-muted); }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.fm-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: var(--sh-s);
+}
+.fm-form-card  { background: var(--g50); }
+.fm-form-title { font-size: .88rem; font-weight: 800; color: var(--g800); margin-bottom: 12px; }
+
+/* ── Form grid ──────────────────────────────────────────────── */
+.fm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 480px) { .fm-form-grid { grid-template-columns: 1fr; } }
+
+.fm-field { display: flex; flex-direction: column; gap: 4px; }
+.fm-field label { font-size: .72rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .4px; }
+
+.fm-input {
+  padding: 9px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-s);
+  font-size: .88rem;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color .15s;
+  min-height: 40px;
+  font-family: inherit;
+}
+.fm-input:focus { border-color: var(--g600); box-shadow: 0 0 0 2px rgba(45,158,95,.15); }
+.fm-sel {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23617166'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.fm-textarea { resize: vertical; min-height: 80px; }
+.fm-file     { padding: 7px 10px; }
+.fm-file-hint { font-size: .68rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.fm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--r-s);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  transition: all .15s;
+  font-family: inherit;
+}
+.fm-btn:active { transform: scale(.97); }
+.fm-btn-green  { background: var(--g800); color: var(--white); }
+.fm-btn-green:hover { background: var(--g700); }
+.fm-btn-red    { background: var(--red); color: var(--white); }
+
+.fm-icon-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background .15s;
+}
+.fm-icon-btn:hover    { background: var(--red-l); }
+.fm-del-btn:hover     { color: var(--red); }
+
+/* ── Badges ─────────────────────────────────────────────────── */
+.fm-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.fm-badge-green  { background: #c8e6c9; color: #2e7d32; }
+.fm-badge-red    { background: #ffcdd2; color: #c62828; }
+.fm-badge-yellow { background: #fff9c4; color: #f57f17; }
+
+/* ── Summary row (Kharch / Loans) ───────────────────────────── */
+.fm-summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 400px) { .fm-summary-row { grid-template-columns: 1fr 1fr; } }
+.fm-summary-card {
+  border-radius: var(--r);
+  padding: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.fm-s-income  { background: #e8f5e9; }
+.fm-s-expense { background: #fce4ec; }
+.fm-s-profit  { background: var(--yellow-l); }
+.fms-icon  { font-size: 1.3rem; margin-bottom: 4px; }
+.fms-val   { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+.fms-lbl   { font-size: .65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
+.fm-profit-pos { color: var(--g800); }
+.fm-profit-neg { color: var(--red); }
+
+/* ── Record cards (Fasal, Alerts, Loans) ────────────────────── */
+.fm-list { display: flex; flex-direction: column; gap: 10px; }
+.fm-record-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 13px 14px;
+  box-shadow: var(--sh-s);
+  transition: box-shadow .15s;
+}
+.fm-record-card:hover { box-shadow: var(--sh-m); }
+.fm-card-hit { border-color: var(--g600); background: var(--g50); }
+.fm-rc-top  { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.fm-rc-title{ font-size: .95rem; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.fm-rc-sub  { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+.fm-rc-note { font-size: .75rem; color: var(--text-2); font-style: italic; margin-top: 2px; }
+
+/* ── Ledger (Kharch) ────────────────────────────────────────── */
+.fm-ledger { display: flex; flex-direction: column; gap: 6px; }
+.fm-ledger-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--r-s);
+  font-size: .84rem;
+  border: 1px solid var(--border);
+}
+.fm-inc-row { background: #f1f8e9; border-color: #c5e1a5; }
+.fm-exp-row { background: #fce4ec; border-color: #f8bbd0; }
+.fm-ledger-icon { font-size: 1.1rem; flex-shrink: 0; }
+.fm-ledger-info { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.fm-ledger-type { font-weight: 700; font-size: .82rem; color: var(--text); }
+.fm-ledger-crop { font-size: .7rem; color: var(--g800); font-weight: 600; }
+.fm-ledger-note { font-size: .7rem; color: var(--text-muted); font-style: italic; }
+.fm-ledger-date { font-size: .68rem; color: var(--text-muted); }
+.fm-ledger-amt  { font-size: .92rem; font-weight: 800; white-space: nowrap; }
+.fm-amt-green   { color: #2e7d32; }
+.fm-amt-red     { color: var(--red); }
+
+/* ── Alert triggered banner ─────────────────────────────────── */
+.fm-alert-triggered {
+  background: var(--g100);
+  border: 2px solid var(--g600);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.fm-alert-trigger-title { font-size: .88rem; font-weight: 800; color: var(--g800); margin-bottom: 8px; }
+.fm-triggered-row { font-size: .82rem; color: var(--text-2); padding: 4px 0; border-bottom: 1px solid var(--border); }
+
+/* ── Profile summary ─────────────────────────────────────────── */
+.fm-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--g50);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  margin-top: 4px;
+}
+.fm-ps-avatar { font-size: 2.8rem; }
+.fm-ps-name   { font-size: 1rem; font-weight: 800; color: var(--g800); margin-bottom: 4px; }
+.fm-ps-det    { font-size: .78rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ── Notes grid ─────────────────────────────────────────────── */
+.fm-notes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 580px) { .fm-notes-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.fm-note-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 13px;
+  box-shadow: var(--sh-s);
+  transition: box-shadow .15s;
+}
+.fm-note-card:hover { box-shadow: var(--sh-m); }
+.fm-note-top  { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fm-note-icon { font-size: 1.3rem; }
+.fm-note-type { font-size: .78rem; font-weight: 700; color: var(--g800); text-transform: capitalize; }
+.fm-note-date { font-size: .68rem; color: var(--text-muted); }
+.fm-note-text { font-size: .84rem; color: var(--text-2); line-height: 1.6; white-space: pre-wrap; }
+.fm-note-photo {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--r-s);
+  margin-top: 8px;
+  border: 1px solid var(--border);
+}
+
+/* ── Contacts grid ───────────────────────────────────────────── */
+.fm-contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 580px) { .fm-contacts-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .fm-contacts-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.fm-contact-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 13px;
+  box-shadow: var(--sh-s);
+  position: relative;
+  transition: box-shadow .15s;
+}
+.fm-contact-card:hover { box-shadow: var(--sh-m); }
+.fm-pinned-card { border-color: var(--yellow); background: var(--yellow-l); }
+.fm-pin-badge {
+  font-size: .65rem;
+  font-weight: 700;
+  color: #7a4a00;
+  margin-bottom: 8px;
+}
+.fm-ct-top    { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fm-ct-avatar { font-size: 1.8rem; flex-shrink: 0; }
+.fm-ct-name   { font-size: .92rem; font-weight: 800; color: var(--text); }
+.fm-ct-role   { font-size: .72rem; color: var(--text-muted); font-weight: 600; }
+.fm-ct-loc    { font-size: .7rem; color: var(--text-muted); }
+.fm-ct-crop   { font-size: .75rem; color: var(--g800); font-weight: 600; margin-bottom: 4px; }
+.fm-ct-note   { font-size: .75rem; color: var(--text-muted); margin-bottom: 8px; font-style: italic; }
+.fm-call-btn  {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 9px;
+  background: var(--g100);
+  border: 1.5px solid var(--g600);
+  border-radius: var(--r-s);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--g800);
+  text-decoration: none;
+  transition: all .15s;
+}
+.fm-call-btn:hover { background: var(--g600); color: var(--white); }
+
+/* ── Forum ───────────────────────────────────────────────────── */
+.fm-forum-list { display: flex; flex-direction: column; gap: 12px; }
+.fm-forum-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  box-shadow: var(--sh-s);
+}
+.fm-fc-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.fm-fc-avatar { font-size: 1.4rem; flex-shrink: 0; }
+.fm-fc-author { font-size: .82rem; font-weight: 800; color: var(--text); }
+.fm-fc-meta   { font-size: .7rem; color: var(--text-muted); display: block; }
+.fm-fc-likes  { margin-left: auto; font-size: .78rem; color: var(--red); font-weight: 700; }
+
+.fm-fc-q {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.fm-fc-answers {
+  background: var(--g50);
+  border-radius: var(--r-s);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fm-fc-answer {
+  display: flex;
+  gap: 6px;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.fm-fc-ans-icon { font-size: .9rem; flex-shrink: 0; }
+.fm-fc-ans-text { color: var(--text-2); }
+.fm-fc-ans-by   { font-size: .68rem; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+.fm-fc-no-ans   { font-size: .78rem; color: var(--text-muted); font-style: italic; margin-bottom: 8px; }
+.fm-fc-actions  { display: flex; gap: 6px; }
+.fm-fc-btn {
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--white);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.fm-fc-btn:hover { border-color: var(--g600); color: var(--g800); background: var(--g50); }
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.fm-empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-muted);
+}
+.fm-empty-icon  { font-size: 3rem; margin-bottom: 10px; }
+.fm-empty-title { font-size: .95rem; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
+.fm-empty-hint  { font-size: .8rem; }
+
+/* ── Farmer dashboard nav (bottom mini nav) ─────────────────── */
+.farmer-subnav {
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 10px 0 6px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.farmer-subnav::-webkit-scrollbar { display: none; }
+.farmer-subnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  min-width: 68px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--white);
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.farmer-subnav-btn .fsn-icon { font-size: 1.3rem; }
+.farmer-subnav-btn:hover { border-color: var(--g600); color: var(--g800); background: var(--g50); }
+.farmer-subnav-btn.active { background: var(--g800); color: var(--white); border-color: var(--g800); }
+
+/* ── Simple mode: larger touch targets ──────────────────────── */
+body.simple-mode .fm-btn    { min-height: 54px; font-size: 1rem; }
+body.simple-mode .fm-input  { min-height: 50px; font-size: 1rem; }
+body.simple-mode .fm-title  { font-size: 1.3rem; }
+body.simple-mode .fm-fc-btn { min-height: 44px; font-size: .88rem; padding: 10px 16px; }
+body.simple-mode .fm-call-btn { min-height: 50px; font-size: .95rem; }
