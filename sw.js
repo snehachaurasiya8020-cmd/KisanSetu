@@ -1,5 +1,5 @@
 // KisanSetu offline-first cache
-const CACHE = "kisansetu-v5";
+const CACHE = "kisansetu-v6";
 const ASSETS = [
   "./",
   "./frontend/index.html",
@@ -18,4 +18,17 @@ const ASSETS = [
 ];
 self.addEventListener("install",  e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))); self.clients.claim(); });
-self.addEventListener("fetch",    e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match("./frontend/index.html")))); });
+self.addEventListener("fetch", e => {
+  e.respondWith(
+    fetch(e.request).then(response => {
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(e.request, copy));
+      }
+      return response;
+    }).catch(async () => {
+      const cached = await caches.match(e.request);
+      return cached || caches.match("./frontend/index.html");
+    })
+  );
+});
