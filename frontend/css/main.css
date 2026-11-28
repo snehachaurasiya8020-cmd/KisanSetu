@@ -138,6 +138,18 @@ input, select { font-family: inherit; }
 }
 .offline-badge.ready { color: #80ffaa; border-color: #80ffaa44; }
 
+@media (max-width: 640px) {
+  .app-header { padding: 0 8px; }
+  .header-inner { gap: 6px; min-height: 58px; }
+  .logo { gap: 6px; }
+  .logo-icon { font-size: 1.55rem; }
+  .logo-text { font-size: 1.05rem; }
+  .logo-sub { display: none; }
+  .header-actions { gap: 4px; }
+  .live-pill, .offline-badge { display: none; }
+  .btn-lang { min-height: 34px; padding: 5px 9px; font-size: .72rem; }
+}
+
 /* ── Live dot ───────────────────────────────────────────────── */
 .live-pill {
   display: flex;

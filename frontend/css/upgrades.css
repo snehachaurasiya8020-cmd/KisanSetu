@@ -20,6 +20,11 @@
   flex-shrink: 0;
 }
 .mode-toggle-wrap:hover { background: rgba(255,255,255,.2); }
+@media (max-width: 640px) {
+  .mode-toggle-wrap { padding: 2px; }
+  .mode-label { display: none; }
+  .mode-dot { width: 30px; height: 30px; }
+}
 .mode-dot {
   width: 28px; height: 28px;
   border-radius: 50%;
