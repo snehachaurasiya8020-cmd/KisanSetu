@@ -1,5 +1,5 @@
 // KisanSetu offline-first cache
-const CACHE = "kisansetu-v4";
+const CACHE = "kisansetu-v5";
 const ASSETS = [
   "./",
   "./frontend/index.html",
