@@ -1,4 +1,5 @@
 name: Deploy KisanSetu to GitHub Pages
+# Publish the static website from the repository root.
 
 on:
   push:
