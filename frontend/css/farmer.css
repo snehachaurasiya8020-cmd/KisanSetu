@@ -385,3 +385,64 @@ body.simple-mode .fm-input  { min-height: 50px; font-size: 1rem; }
 body.simple-mode .fm-title  { font-size: 1.3rem; }
 body.simple-mode .fm-fc-btn { min-height: 44px; font-size: .88rem; padding: 10px 16px; }
 body.simple-mode .fm-call-btn { min-height: 50px; font-size: .95rem; }
+
+/* ── Farmer produce market ──────────────────────────────────── */
+.market-search-wrap { margin: 12px 0 2px; }
+.market-search-wrap .fm-input { width: 100%; box-sizing: border-box; }
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.market-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+}
+.market-photo {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: var(--g50);
+}
+.market-photo-empty {
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+}
+.market-card-body { padding: 12px; }
+.market-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.market-card-top h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.market-price {
+  color: var(--g800);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.market-price span { font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+.market-meta { color: var(--text-2); font-size: .82rem; margin-top: 4px; }
+.market-call {
+  display: block;
+  margin-top: 10px;
+  padding: 9px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--g700);
+  color: var(--white);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 700;
+}

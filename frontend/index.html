@@ -266,6 +266,9 @@
     <div class="weather-district-sel">
       <label class="label-base" for="weather-district" data-i18n="selectDistrict">Select District</label>
       <select id="weather-district" class="input-base select-base" style="max-width:280px"></select>
+      <button id="btn-weather-notify" class="btn btn-secondary btn-sm" type="button">
+        🔔 <span id="weather-notify-label">Weather Alerts On</span>
+      </button>
     </div>
     <div class="weather-card-main card">
       <div id="weather-card-content" aria-live="polite"></div>
@@ -307,6 +310,7 @@
     <!-- Sub-navigation -->
     <div class="farmer-subnav" id="farmer-subnav" role="group" aria-label="Farmer modules">
       <button class="farmer-subnav-btn active" data-fsub="fasal"><span class="fsn-icon">🌾</span>Fasal</button>
+      <button class="farmer-subnav-btn" data-fsub="market"><span class="fsn-icon">🛒</span>Market</button>
       <button class="farmer-subnav-btn" data-fsub="kharch"><span class="fsn-icon">💰</span>Kharch</button>
       <button class="farmer-subnav-btn" data-fsub="alerts"><span class="fsn-icon">🔔</span>Alert</button>
       <button class="farmer-subnav-btn" data-fsub="profile"><span class="fsn-icon">👤</span>Profile</button>
@@ -318,6 +322,7 @@
 
     <!-- Sub panes -->
     <div id="pane-fasal"   class="fm-subpane"></div>
+    <div id="pane-market"  class="fm-subpane hidden"></div>
     <div id="pane-kharch"  class="fm-subpane hidden"></div>
     <div id="pane-alerts"  class="fm-subpane hidden"></div>
     <div id="pane-profile" class="fm-subpane hidden"></div>

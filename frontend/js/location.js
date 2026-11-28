@@ -75,12 +75,21 @@ const KSLocation = (() => {
     const isHi = lang === "hi";
     const stateObj = INDIA_LOCATIONS.states.find(s => s.name === stateName);
     sel.innerHTML = `<option value="">${isHi ? "— जिला चुनें —" : "— Select District —"}</option>`;
-    if (!stateObj) return;
-    stateObj.districts.forEach(d => {
-      const opt = new Option(isHi ? d.nameHi : d.name, d.name);
-      sel.appendChild(opt);
-    });
+    if (stateObj) {
+      stateObj.districts.forEach(d => {
+        const opt = new Option(isHi ? d.nameHi : d.name, d.name);
+        sel.appendChild(opt);
+      });
+    }
+    sel.appendChild(new Option(
+      isHi ? "अपना जिला लिखें…" : "Enter my district…",
+      "__custom"
+    ));
     if (loc.district) sel.value = loc.district;
+    if (loc.district && !Array.from(sel.options).some(opt => opt.value === loc.district)) {
+      sel.add(new Option(loc.district, loc.district));
+      sel.value = loc.district;
+    }
     sel.disabled = false;
   }
 
@@ -91,9 +100,16 @@ const KSLocation = (() => {
     const stateObj = INDIA_LOCATIONS.states.find(s => s.name === stateName);
     const dist     = stateObj?.districts.find(d => d.name === districtName);
     sel.innerHTML = `<option value="">${isHi ? "— ब्लॉक/तहसील चुनें —" : "— Select Block/Tehsil —"}</option>`;
-    if (!dist) return;
-    dist.blocks.forEach(b => sel.appendChild(new Option(b, b)));
+    if (dist) dist.blocks.forEach(b => sel.appendChild(new Option(b, b)));
+    sel.appendChild(new Option(
+      isHi ? "अपना गाँव/ब्लॉक लिखें…" : "Enter my village/block…",
+      "__custom"
+    ));
     if (loc.block) sel.value = loc.block;
+    if (loc.block && !Array.from(sel.options).some(opt => opt.value === loc.block)) {
+      sel.add(new Option(loc.block, loc.block));
+      sel.value = loc.block;
+    }
     sel.disabled = false;
   }
 
@@ -217,13 +233,37 @@ const KSLocation = (() => {
   }
 
   // ── Pincode search ───────────────────────────────────────────
-  function searchByPincode(pin, lang) {
+  async function searchByPincode(pin, lang) {
     const status = $("loc-status");
-    const result = INDIA_LOCATIONS.lookupByPincode(pin.toString().trim());
+    setStatus(status, lang === "hi" ? "⏳ पिनकोड खोज रहे हैं…" : "Searching pincode…", "info");
+
+    let result = null;
+    try {
+      const response = await fetch(`https://api.postalpincode.in/pincode/${encodeURIComponent(pin)}`);
+      if (response.ok) {
+        const data = await response.json();
+        const postOffice = Array.isArray(data) ? data[0]?.PostOffice?.[0] : null;
+        if (postOffice?.District && postOffice?.State) {
+          result = { district: postOffice.District, state: postOffice.State };
+        }
+      }
+    } catch {}
+
+    if (!result) {
+      const district = INDIA_LOCATIONS.lookupByPincode(pin.toString().trim());
+      if (district) {
+        const stateObj = INDIA_LOCATIONS.getStateForDistrict(district);
+        result = { district, state: stateObj?.name || null };
+      }
+    }
+
     if (result) {
-      const stateObj = INDIA_LOCATIONS.getStateForDistrict(result);
-      loc.district = result;
-      loc.state    = stateObj?.name || null;
+      const stateObj = INDIA_LOCATIONS.states.find(s =>
+        s.name.toLowerCase() === String(result.state).toLowerCase()
+        || s.nameHi === result.state
+      );
+      loc.district = result.district;
+      loc.state = stateObj?.name || result.state;
       loc.method   = "pincode";
       populateDistrictDrop(loc.state, lang);
       populateBlockDrop(loc.state, loc.district, lang);
@@ -290,6 +330,19 @@ const KSLocation = (() => {
     const distSel = $("loc-district");
     if (distSel) {
       distSel.addEventListener("change", e => {
+        if (e.target.value === "__custom") {
+          const custom = prompt(lang === "hi" ? "अपना जिला का नाम लिखें:" : "Enter your district name:");
+          if (custom?.trim()) {
+            loc.district = custom.trim();
+            loc.block = null;
+            populateDistrictDrop(loc.state, lang);
+            updateLocationBanner(lang);
+            fireChange();
+          } else {
+            e.target.value = loc.district || "";
+          }
+          return;
+        }
         loc.district = e.target.value || null;
         loc.block    = null;
         populateBlockDrop(loc.state, loc.district, lang);
@@ -301,6 +354,17 @@ const KSLocation = (() => {
     const blockSel = $("loc-block");
     if (blockSel) {
       blockSel.addEventListener("change", e => {
+        if (e.target.value === "__custom") {
+          const custom = prompt(lang === "hi" ? "अपना गाँव या ब्लॉक का नाम लिखें:" : "Enter your village or block name:");
+          if (custom?.trim()) {
+            loc.block = custom.trim();
+            populateBlockDrop(loc.state, loc.district, lang);
+            fireChange();
+          } else {
+            e.target.value = loc.block || "";
+          }
+          return;
+        }
         loc.block = e.target.value || null;
         if (loc.block) fireChange();
       });

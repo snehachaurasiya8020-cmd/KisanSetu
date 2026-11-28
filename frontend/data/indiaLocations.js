@@ -243,6 +243,57 @@ const INDIA_LOCATIONS = {
         { name:"East Khasi Hills",nameHi:"पूर्व खासी हिल्स",blocks:["Shillong","Cherrapunji","Nongpoh"],mandis:["Shillong APMC","Iewduh Market"],crops:["Potato","Ginger","Turmeric","Pineapple","Orange"] },
       ]
     },
+    { code:"AR", name:"Arunachal Pradesh", nameHi:"अरुणाचल प्रदेश", region:"Northeast",
+      districts:[
+        { name:"Papum Pare", nameHi:"पापुम पारे", blocks:["Itanagar","Naharlagun","Kimin"], mandis:["Itanagar Mandi"], crops:["Rice","Maize","Orange","Cardamom","Ginger"] },
+        { name:"West Siang", nameHi:"पश्चिम सियांग", blocks:["Aalo","Basar","Mechuka"], mandis:["Aalo Mandi"], crops:["Rice","Maize","Orange","Large Cardamom"] }
+      ]
+    },
+    { code:"MZ", name:"Mizoram", nameHi:"मिजोरम", region:"Northeast",
+      districts:[
+        { name:"Aizawl", nameHi:"आइजोल", blocks:["Aizawl","Sairang","Tlungvel"], mandis:["Aizawl Mandi"], crops:["Rice","Banana","Pineapple","Orange","Ginger"] }
+      ]
+    },
+    { code:"NL", name:"Nagaland", nameHi:"नागालैंड", region:"Northeast",
+      districts:[
+        { name:"Dimapur", nameHi:"दीमापुर", blocks:["Dimapur","Chumukedima","Dhansiripar"], mandis:["Dimapur Mandi"], crops:["Rice","Maize","Chilli","Potato","Ginger"] }
+      ]
+    },
+    { code:"SK", name:"Sikkim", nameHi:"सिक्किम", region:"Northeast",
+      districts:[
+        { name:"Gangtok", nameHi:"गंगटोक", blocks:["Gangtok","Ranka","Mangan"], mandis:["Gangtok Mandi"], crops:["Cardamom","Ginger","Potato","Orange","Tea"] }
+      ]
+    },
+    { code:"TR", name:"Tripura", nameHi:"त्रिपुरा", region:"Northeast",
+      districts:[
+        { name:"West Tripura", nameHi:"पश्चिम त्रिपुरा", blocks:["Agartala","Jirania","Mandai"], mandis:["Agartala Mandi"], crops:["Rice","Pineapple","Jackfruit","Rubber","Vegetables"] }
+      ]
+    },
+    { code:"JK", name:"Jammu and Kashmir", nameHi:"जम्मू और कश्मीर", region:"North",
+      districts:[
+        { name:"Srinagar", nameHi:"श्रीनगर", blocks:["Srinagar","Khanyar","Hazratbal"], mandis:["Srinagar Mandi"], crops:["Apple","Saffron","Walnut","Rice","Vegetables"] }
+      ]
+    },
+    { code:"LA", name:"Ladakh", nameHi:"लद्दाख", region:"North",
+      districts:[
+        { name:"Leh", nameHi:"लेह", blocks:["Leh","Nubra","Changthang"], mandis:["Leh Mandi"], crops:["Apricot","Apple","Barley","Potato","Vegetables"] }
+      ]
+    },
+    { code:"AN", name:"Andaman and Nicobar Islands", nameHi:"अंडमान और निकोबार द्वीपसमूह", region:"South",
+      districts:[
+        { name:"South Andaman", nameHi:"दक्षिण अंडमान", blocks:["Port Blair","Ferrargunj","Little Andaman"], mandis:["Port Blair Mandi"], crops:["Coconut","Arecanut","Banana","Vegetables","Spices"] }
+      ]
+    },
+    { code:"LD", name:"Lakshadweep", nameHi:"लक्षद्वीप", region:"South",
+      districts:[
+        { name:"Lakshadweep", nameHi:"लक्षद्वीप", blocks:["Kavaratti","Andrott","Minicoy"], mandis:["Kavaratti Mandi"], crops:["Coconut","Tuna","Vegetables","Banana"] }
+      ]
+    },
+    { code:"DN", name:"Dadra and Nagar Haveli and Daman and Diu", nameHi:"दादरा नगर हवेली और दमन दीव", region:"West",
+      districts:[
+        { name:"Daman", nameHi:"दमण", blocks:["Daman","Nani Daman","Diu"], mandis:["Daman Mandi"], crops:["Rice","Mango","Vegetables","Fruits"] }
+      ]
+    },
 
     // ── UNION TERRITORIES ──────────────────────────────────────
     { code:"DL", name:"Delhi", nameHi:"दिल्ली", region:"North",

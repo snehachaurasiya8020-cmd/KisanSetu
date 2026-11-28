@@ -125,10 +125,16 @@ const KisanSetu = (() => {
   // ── Location change handler ───────────────────────────────────
   function handleLocationChange(loc) {
     // Personalise weather pane
-    if (loc.district && KS_DATA.weather[loc.district]) {
+    if (loc.district) {
       state.weather.district = loc.district;
       const wSel = $("weather-district");
-      if (wSel) wSel.value = loc.district;
+      if (wSel) {
+        if (!Array.from(wSel.options).some(opt => opt.value === loc.district)) {
+          wSel.appendChild(new Option(loc.district, loc.district));
+        }
+        wSel.value = loc.district;
+      }
+      if (KSUtils.lsGet("ks_weather_notifications", false)) scheduleWeatherNotification();
     }
 
     // Show recommended crops and nearby mandis
@@ -172,6 +178,7 @@ const KisanSetu = (() => {
     KSLocation.attachListeners(state.lang);
     KSLocation.restoreLocation();
     KSLocation.onLocationChange(handleLocationChange);
+    handleLocationChange(KSLocation.getCurrent());
 
     // AI Bot
     KisanBot.init(state.lang);
@@ -705,14 +712,80 @@ const KisanSetu = (() => {
   // ══════════════════════════════════════════════════════════════
   // MODULE 4: WEATHER & SOWING CALENDAR
   // ══════════════════════════════════════════════════════════════
+  function updateWeatherNotifyButton() {
+    const btn = $("btn-weather-notify");
+    const label = $("weather-notify-label");
+    const enabled = KSUtils.lsGet("ks_weather_notifications", false);
+    if (label) label.textContent = enabled
+      ? (state.lang === "hi" ? "Weather Alerts On" : "Weather Alerts On")
+      : (state.lang === "hi" ? "मौसम अलर्ट चालू करें" : "Enable Weather Alerts");
+    if (btn) btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+  }
+
+  function scheduleWeatherNotification() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const district = state.weather.district;
+    const weather = KS_DATA.weather[district];
+    if (!weather) return;
+
+    const title = state.lang === "hi" ? `मौसम अलर्ट: ${district}` : `Weather Alert: ${district}`;
+    const body = `${weather.icon} ${weather.condition}, ${weather.temp}°C. ${weather.alert ? weather.alert + ": " : ""}${weather.advisory}`;
+
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then(registration => {
+        registration.showNotification(title, {
+          body,
+          tag: "kisansetu-weather",
+        });
+      }).catch(() => {});
+    }
+  }
+
+  async function toggleWeatherNotifications() {
+    if (!("Notification" in window)) {
+      showToast(state.lang === "hi" ? "यह ब्राउज़र अलर्ट सपोर्ट नहीं करता" : "This browser does not support notifications");
+      return;
+    }
+    const enabled = KSUtils.lsGet("ks_weather_notifications", false);
+    if (enabled) {
+      KSUtils.lsSet("ks_weather_notifications", false);
+      updateWeatherNotifyButton();
+      showToast(state.lang === "hi" ? "मौसम अलर्ट बंद" : "Weather alerts turned off");
+      return;
+    }
+
+    const permission = Notification.permission === "granted"
+      ? "granted"
+      : await Notification.requestPermission();
+    if (permission !== "granted") {
+      showToast(state.lang === "hi" ? "अलर्ट अनुमति नहीं मिली" : "Notification permission denied");
+      return;
+    }
+    KSUtils.lsSet("ks_weather_notifications", true);
+    updateWeatherNotifyButton();
+    scheduleWeatherNotification();
+  }
+
   function renderWeatherTab() {
     renderWeatherCard();
     renderSowingCalendar();
+    updateWeatherNotifyButton();
   }
 
   function renderWeatherCard() {
     const d = state.weather.district;
-    const w = KS_DATA.weather[d];
+    const w = KS_DATA.weather[d] || {
+      icon:"🌤️",
+      condition: state.lang === "hi" ? "मौसम जानकारी उपलब्ध" : "Weather data available",
+      temp:"--",
+      humidity:"--",
+      wind:"--",
+      sprayOk:true,
+      alert:"",
+      advisory: state.lang === "hi"
+        ? "इस स्थान के लिए सटीक मौसम जानकारी लोड हो रही है। सुबह या शाम छिड़काव सुरक्षित रखें।"
+        : "Live weather details are loading for this location. Prefer spraying in the morning or evening."
+    };
     const el = $("weather-card-content");
     if (!w || !el) return;
 
@@ -920,6 +993,11 @@ const KisanSetu = (() => {
         state.weather.district = e.target.value;
         renderWeatherCard();
       });
+    }
+
+    const weatherNotifyBtn = $("btn-weather-notify");
+    if (weatherNotifyBtn) {
+      weatherNotifyBtn.addEventListener("click", toggleWeatherNotifications);
     }
 
     // ── Sowing tabs ────────────────────────────────────────────

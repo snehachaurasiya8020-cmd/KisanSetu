@@ -16,6 +16,7 @@ const KisanFarmer = (() => {
   // ── Storage keys ─────────────────────────────────────────────
   const KEYS = {
     fasal:    "ks_fasal_register",
+    market:   "ks_farmer_market",
     kharch:   "ks_kharch_kamai",
     alerts:   "ks_bhaav_alerts",
     profile:  "ks_kisan_profile",
@@ -31,6 +32,9 @@ const KisanFarmer = (() => {
   const today = () => new Date().toISOString().split("T")[0];
   const fmtDate = d => { if (!d) return "—"; const dt = new Date(d); return dt.toLocaleDateString("en-IN", { day:"2-digit", month:"short", year:"numeric" }); };
   const fmtINR  = n => "₹" + (Number(n) || 0).toLocaleString("en-IN");
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
   let lang = "en";
   const L = (en, hi) => lang === "hi" ? hi : en;
 
@@ -144,6 +148,228 @@ const KisanFarmer = (() => {
     const records = load(KEYS.fasal, []).filter(r => r.id !== id);
     save(KEYS.fasal, records);
     renderFasalRegister();
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // FARMER MARKET — DEMO LOCAL LISTINGS
+  // ═══════════════════════════════════════════════════════════
+  function renderMarket() {
+    const pane = $("pane-market");
+    if (!pane) return;
+    const listings = load(KEYS.market, []);
+
+    pane.innerHTML = `
+      <div class="fm-header">
+        <h2 class="fm-title">🛒 ${L("Farmer Market","किसान बाजार")}</h2>
+        <p class="fm-sub">${L("Add your produce and show it to nearby buyers","अपनी उपज जोड़ें और आसपास के खरीदारों को दिखाएं")}</p>
+      </div>
+
+      <div class="fm-card fm-form-card">
+        <div class="fm-form-title">➕ ${L("Add Produce Listing","उपज की सूची जोड़ें")}</div>
+        <div class="fm-form-grid">
+          <div class="fm-field">
+            <label>${L("Produce Name","उपज का नाम")}</label>
+            <input id="market-name" type="text" list="market-produce-list" class="fm-input" placeholder="${L("Search or enter — Tomato, Apple, Wheat…","खोजें या लिखें — टमाटर, सेब, गेहूँ…")}" />
+            <datalist id="market-produce-list">
+              <option value="Vegetable / सब्जी"></option>
+              <option value="Fruit / फल"></option>
+              <option value="Tomato / टमाटर"></option>
+              <option value="Potato / आलू"></option>
+              <option value="Onion / प्याज"></option>
+              <option value="Apple / सेब"></option>
+              <option value="Banana / केला"></option>
+              <option value="Mango / आम"></option>
+              <option value="Wheat / गेहूँ"></option>
+              <option value="Rice / धान"></option>
+              <option value="Maize / मक्का"></option>
+              <option value="Milk / दूध"></option>
+              <option value="Flower / फूल"></option>
+              <option value="Seed / बीज"></option>
+              <option value="Any / अन्य"></option>
+            </datalist>
+          </div>
+          <div class="fm-field">
+            <label>${L("Quantity","मात्रा")}</label>
+            <input id="market-qty" type="number" min="1" class="fm-input" placeholder="${L("Quantity","मात्रा")}" />
+          </div>
+          <div class="fm-field">
+            <label>${L("Category","श्रेणी")}</label>
+            <select id="market-category" class="fm-input fm-sel">
+              <option value="vegetable">${L("Vegetable","सब्जी")}</option>
+              <option value="fruit">${L("Fruit","फल")}</option>
+              <option value="grain">${L("Grain / Crop","अनाज / फसल")}</option>
+              <option value="dairy">${L("Dairy","डेयरी")}</option>
+              <option value="flower">${L("Flower","फूल")}</option>
+              <option value="seed">${L("Seed","बीज")}</option>
+              <option value="other">${L("Any Other","कोई अन्य")}</option>
+            </select>
+          </div>
+          <div class="fm-field">
+            <label>${L("Unit","इकाई")}</label>
+            <select id="market-unit" class="fm-input fm-sel">
+              <option value="kg">kg / किलो</option>
+              <option value="quintal">Quintal / क्विंटल</option>
+              <option value="piece">Piece / नग</option>
+              <option value="crate">Crate / क्रेट</option>
+            </select>
+          </div>
+          <div class="fm-field">
+            <label>${L("Price per unit (₹)","प्रति इकाई भाव (₹)")}</label>
+            <input id="market-price" type="number" min="1" class="fm-input" placeholder="₹" />
+          </div>
+          <div class="fm-field">
+            <label>${L("Village / District","गाँव / जिला")}</label>
+            <input id="market-place" type="text" class="fm-input" placeholder="${L("Your location","अपना स्थान")}" />
+          </div>
+          <div class="fm-field">
+            <label>${L("State","राज्य")}</label>
+            <input id="market-state" type="text" list="india-state-list" class="fm-input" placeholder="${L("Search / enter state","राज्य खोजें / लिखें")}" />
+            <datalist id="india-state-list">
+              ${INDIA_LOCATIONS.states.map(s => `<option value="${esc(s.name)}">${esc(s.nameHi)}</option>`).join("")}
+            </datalist>
+          </div>
+          <div class="fm-field">
+            <label>${L("District","जिला")}</label>
+            <input id="market-district" type="text" class="fm-input" placeholder="${L("Search / enter district","जिला खोजें / लिखें")}" />
+          </div>
+          <div class="fm-field">
+            <label>${L("Pincode","पिनकोड")}</label>
+            <input id="market-pincode" type="tel" inputmode="numeric" maxlength="6" class="fm-input" placeholder="6-digit pincode" />
+          </div>
+          <div class="fm-field">
+            <label>${L("Mobile Number","मोबाइल नंबर")}</label>
+            <input id="market-phone" type="tel" inputmode="tel" maxlength="10" class="fm-input" placeholder="10-digit number" />
+          </div>
+          <div class="fm-field" style="grid-column:1/-1">
+            <label>${L("Produce Photo (optional)","उपज की फोटो")}</label>
+            <input id="market-photo" type="file" accept="image/*" class="fm-input" />
+          </div>
+        </div>
+        <button class="fm-btn fm-btn-green" onclick="KisanFarmer.addMarketListing()">
+          ✅ ${L("Publish Listing","सूची प्रकाशित करें")}
+        </button>
+      </div>
+
+      <div class="market-search-wrap">
+        <input id="market-search" type="search" class="fm-input" placeholder="${L("Search produce, fruit or location…","फल, सब्जी या जगह खोजें…")}"
+          oninput="KisanFarmer.searchMarket(this.value)" aria-label="${L("Search market listings","बाजार सूची खोजें")}" />
+      </div>
+      <div class="market-grid" id="market-list">
+        ${listings.length === 0
+          ? emptyState("🛒", L("No produce listed yet","अभी कोई उपज नहीं"), L("Add your first listing above","ऊपर अपनी पहली सूची जोड़ें"))
+          : listings.map(marketListingCard).join("")}
+      </div>`;
+
+    if (typeof KSLocation !== "undefined") {
+      const current = KSLocation.getCurrent();
+      if (current.state && $("market-state")) $("market-state").value = current.state;
+      if (current.district && $("market-district")) $("market-district").value = current.district;
+    }
+  }
+
+  function marketListingCard(item) {
+    const unitLabel = item.unit === "quintal" ? L("quintal","क्विंटल") : item.unit === "kg" ? L("kg","किग्रा") : item.unit === "piece" ? L("piece","नग") : L("crate","क्रेट");
+    const categoryNames = {
+      vegetable:L("Vegetable","सब्जी"), fruit:L("Fruit","फल"), grain:L("Grain / Crop","अनाज / फसल"),
+      dairy:L("Dairy","डेयरी"), flower:L("Flower","फूल"), seed:L("Seed","बीज"), other:L("Any Other","कोई अन्य")
+    };
+    const categoryLabel = categoryNames[item.category] || "";
+    const photo = item.photo
+      ? `<img class="market-photo" src="${esc(item.photo)}" alt="${esc(item.name)}" />`
+      : `<div class="market-photo market-photo-empty">🌾</div>`;
+
+    return `
+      <article class="market-card">
+        ${photo}
+        <div class="market-card-body">
+          <div class="market-card-top">
+            <h3>${esc(item.name)}</h3>
+            <button class="fm-icon-btn fm-del-btn" onclick="KisanFarmer.deleteMarketListing('${item.id}')"
+              title="${L("Delete","हटाएं")}">🗑</button>
+          </div>
+          <div class="market-price">${fmtINR(item.price)} <span>/ ${unitLabel}</span></div>
+          ${categoryLabel ? `<div class="market-meta">🏷️ ${esc(categoryLabel)}</div>` : ""}
+          <div class="market-meta">📦 ${item.qty} ${unitLabel}</div>
+          <div class="market-meta">📍 ${esc(item.place || item.district || "—")}${item.state ? `, ${esc(item.state)}` : ""}${item.pincode ? ` · ${esc(item.pincode)}` : ""}</div>
+          ${item.phone ? `<a class="market-call" href="tel:+91${item.phone}">📞 ${L("Call Farmer","किसान को कॉल करें")}</a>` : ""}
+        </div>
+      </article>`;
+  }
+
+  function addMarketListing() {
+    const name = $("market-name")?.value?.trim();
+    const category = $("market-category")?.value || "other";
+    const qty = parseFloat($("market-qty")?.value);
+    const unit = $("market-unit")?.value;
+    const price = parseFloat($("market-price")?.value);
+    const place = $("market-place")?.value?.trim();
+    const state = $("market-state")?.value?.trim();
+    const district = $("market-district")?.value?.trim();
+    const pincode = $("market-pincode")?.value?.trim();
+    const phone = $("market-phone")?.value?.trim();
+    const photoFile = $("market-photo")?.files?.[0];
+
+    if (!name || !qty || qty <= 0 || !price || price <= 0) {
+      toast(L("Add produce name, quantity and price","उपज का नाम, मात्रा और भाव भरें"));
+      return;
+    }
+    if (phone && !/^[6-9]\d{9}$/.test(phone)) {
+      toast(L("Enter a valid 10-digit mobile number","सही 10-अंकों का मोबाइल नंबर भरें"));
+      return;
+    }
+    if (pincode && !/^\d{6}$/.test(pincode)) {
+      toast(L("Enter a valid 6-digit pincode","सही 6-अंकों का पिनकोड भरें"));
+      return;
+    }
+
+    const saveListing = photo => {
+      const listings = load(KEYS.market, []);
+      listings.unshift({
+        id: uid(), name, category, qty, unit, price, place, state, district, pincode, phone, photo,
+        createdAt: today()
+      });
+      if (!save(KEYS.market, listings)) {
+        toast(L("Photo or listing is too large","फोटो या सूची बहुत बड़ी है"));
+        return;
+      }
+      toast(L("Listing published locally ✅","सूची स्थानीय रूप से प्रकाशित हुई ✅"));
+      renderMarket();
+    };
+
+    if (photoFile) {
+      if (photoFile.size > 1500000) {
+        toast(L("Choose a photo smaller than 1.5 MB","1.5 MB से छोटी फोटो चुनें"));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => saveListing(reader.result);
+      reader.onerror = () => toast(L("Could not read photo","फोटो पढ़ नहीं सके"));
+      reader.readAsDataURL(photoFile);
+    } else {
+      saveListing("");
+    }
+  }
+
+  function deleteMarketListing(id) {
+    if (!confirm(L("Delete this listing?","यह सूची हटाएं?"))) return;
+    const listings = load(KEYS.market, []).filter(item => item.id !== id);
+    save(KEYS.market, listings);
+    toast(L("Listing deleted","सूची हटाई गई"));
+    renderMarket();
+  }
+
+  function searchMarket(query) {
+    const term = String(query || "").trim().toLowerCase();
+    const listings = load(KEYS.market, []);
+    const filtered = !term ? listings : listings.filter(item =>
+      [item.name, item.category, item.place, item.state, item.district, item.pincode, item.unit]
+        .some(value => String(value || "").toLowerCase().includes(term))
+    );
+    const list = $("market-list");
+    if (!list) return;
+    list.innerHTML = filtered.length
+      ? filtered.map(marketListingCard).join("")
+      : emptyState("🔍", L("No matching produce","कोई मेल खाती उपज नहीं"), L("Try another name or location","दूसरा नाम या जगह खोजें"));
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -891,6 +1117,7 @@ const KisanFarmer = (() => {
   // ── Render dispatcher ─────────────────────────────────────────
   function renderTab(tabId) {
     if (tabId === "fasal")   renderFasalRegister();
+    if (tabId === "market")  renderMarket();
     if (tabId === "kharch")  renderKharch();
     if (tabId === "alerts")  renderBhaavAlert();
     if (tabId === "profile") renderKisanProfile();
@@ -903,6 +1130,7 @@ const KisanFarmer = (() => {
   return {
     setLang, renderTab,
     addFasal, deleteFasal,
+    addMarketListing, deleteMarketListing, searchMarket,
     addKharch, deleteKharch,
     addAlert, deleteAlert,
     saveProfile,
